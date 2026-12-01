@@ -4,7 +4,7 @@
 
 - ENTRADA:
 > 2 primeiras linhas:
-    k - numero de centroids
-    n - numero de pontos
+    - k - numero de centroids
+    - n - numero de pontos
 > próximas k+n linhas:
-    coordenadas (x, y, z) dos k centroids e n pontos, respectivamente.
+    - coordenadas (x, y, z) dos k centroids e n pontos, respectivamente.
