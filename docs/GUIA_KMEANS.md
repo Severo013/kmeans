@@ -37,6 +37,8 @@ linha servem como separadores para `scanf`. A saída normal tem `k` linhas,
 uma por centro final, com três coordenadas formatadas com duas casas decimais.
 Se `DEBUG` for definido na compilação, o programa também imprime cada ponto e
 o índice do grupo ao qual foi atribuído.
+Ao final, imprime `Tempo sequencial: ... ms`. A medição usa `gettimeofday` e
+cobre o cálculo do K-means, sem a leitura da entrada nem a impressão da saída.
 
 Exemplo pequeno, com todos os centros permanecendo ocupados:
 

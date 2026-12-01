@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <sys/time.h>
 #define DIM 3
 int main(void) {
 	int i, j, k, n, c;
@@ -8,6 +9,7 @@ int main(void) {
 	double *x, *mean, *sum;
 	int *cluster, *count, color;
 	int flips;
+	struct timeval start, stop;
 	scanf("%d", &k);
 	scanf("%d", &n);
 	x = (double *)malloc(sizeof(double)*DIM*n);
@@ -21,6 +23,7 @@ int main(void) {
 		scanf("%lf %lf %lf", mean+i*DIM, mean+i*DIM+1, mean+i*DIM+2);
 	for (i = 0; i<n; i++)
 		scanf("%lf %lf %lf", x+i*DIM, x+i*DIM+1, x+i*DIM+2);
+	gettimeofday(&start, NULL);
 	flips = n;
 	while (flips>0) {
 		flips = 0;
@@ -57,6 +60,7 @@ int main(void) {
   			}
 		}
 	}
+	gettimeofday(&stop, NULL);
 	for (i = 0; i < k; i++) {
 		for (j = 0; j < DIM; j++)
 			printf("%5.2f ", mean[i*DIM+j]);
@@ -69,5 +73,8 @@ int main(void) {
 		printf("%d\n", cluster[i]);
 	}
 	#endif
+	double tempo = (double)(stop.tv_sec - start.tv_sec) * 1000.0 +
+		(double)(stop.tv_usec - start.tv_usec) / 1000.0;
+	printf("Tempo sequencial: %.3f ms\n", tempo);
 	return(0);
 }

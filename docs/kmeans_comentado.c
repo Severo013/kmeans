@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <sys/time.h>
 // Cada ponto e centro tem tres coordenadas (x, y, z).
 #define DIM 3
 int main(void) {
@@ -9,6 +10,7 @@ int main(void) {
 	double *x, *mean, *sum;
 	int *cluster, *count, color;
 	int flips;
+	struct timeval start, stop;
 	// Entrada: k, n, depois k centros iniciais e n pontos.
 	scanf("%d", &k);
 	scanf("%d", &n);
@@ -25,6 +27,8 @@ int main(void) {
 		scanf("%lf %lf %lf", mean+i*DIM, mean+i*DIM+1, mean+i*DIM+2);
 	for (i = 0; i<n; i++)
 		scanf("%lf %lf %lf", x+i*DIM, x+i*DIM+1, x+i*DIM+2);
+	// Mede apenas o calculo, sem incluir leitura ou impressao.
+	gettimeofday(&start, NULL);
 	// Garante a primeira passagem quando n > 0.
 	flips = n;
 	while (flips>0) {
@@ -67,6 +71,7 @@ int main(void) {
   			}
 		}
 	}
+	gettimeofday(&stop, NULL);
 	// Imprime os centros depois que nenhuma atribuicao muda.
 	for (i = 0; i < k; i++) {
 		for (j = 0; j < DIM; j++)
@@ -80,5 +85,8 @@ int main(void) {
 		printf("%d\n", cluster[i]);
 	}
 	#endif
+	double tempo = (double)(stop.tv_sec - start.tv_sec) * 1000.0 +
+		(double)(stop.tv_usec - start.tv_usec) / 1000.0;
+	printf("Tempo sequencial: %.3f ms\n", tempo);
 	return(0);
 }
