@@ -51,12 +51,15 @@ int main(void) {
 			}
 		}
 
-		// O laco paralelo terminou. Todos os grupos ja podem ser lidos.
-		for (i = 0; i < n; i++) {
-			count[cluster[i]]++;
-			for (j = 0; j < DIM; j++)
-				sum[cluster[i]*DIM+j] += x[i*DIM+j];
+		// Cada thread acumula somas e contagens em vetores privados.
+		#pragma omp parallel for schedule(static) reduction(+:count[:k], sum[:DIM*k])
+		for (int i = 0; i < n; i++) {
+			int group = cluster[i];
+			count[group]++;
+			for (int j = 0; j < DIM; j++)
+				sum[group*DIM+j] += x[i*DIM+j];
 		}
+		// A reducao termina antes do recalculo dos centros.
 		for (i = 0; i < k; i++) {
 			for (j = 0; j < DIM; j++) {
 				mean[i*DIM+j] = sum[i*DIM+j]/count[i];
