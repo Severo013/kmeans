@@ -3,7 +3,7 @@
 ## Project Structure
 
 - `mpp_ref/` contains the sequential C implementation, the original problem statement, and the Python 2 input generator. Use this implementation as the baseline for correctness and timing.
-- `openmp/` contains the parallel implementation and its Makefile. OpenMP currently distributes point assignment across threads. Accumulation and centroid updates run sequentially.
+- `openmp/` contains the parallel implementation and its Makefile. The current variant parallelizes point assignment and accumulation. Centroid updates run sequentially.
 - `docs/` contains the algorithm walkthrough, annotated reference code, project progress, and prompts. The walkthrough includes a small input with expected centroids.
 
 ## Build and Run
@@ -23,9 +23,11 @@ Both programs read the cluster count, point count, initial centroids, and 3D poi
 
 Follow the surrounding C code and use tabs for indentation. Makefile recipes also require tabs. Keep OpenMP loop temporaries scoped to their iterations and document changes to shared data or synchronization. Keep generated binaries, object files, and local benchmark inputs out of commits.
 
-## Testing
+## Variants and Benchmarks
 
-Validation is manual. Run both versions on the same input and compare centroids and, with `DEBUG`, cluster assignments. Exclude the timing line from comparisons. Run the OpenMP build with 1, 2, and 4 threads, including a case with an equidistant point to check tie handling. When reporting performance, record input size, thread counts, and repeated timings.
+Preserve the sequential baseline, OpenMP assignment only, and OpenMP assignment plus accumulation as independently runnable variants. Expose new paths through explicit command-line modes or separate build targets so each run can select a variant. Keep variants available when they trade places across workloads or show a slowdown that helps explain the results.
+
+Compare centroids and, with `DEBUG`, cluster assignments on the same input, including a case with an equidistant point. Exclude the timing line from output comparisons. For the report, vary the number of points, centers, and threads. Use the same input and build settings within each comparison, repeat timings, and record the hardware, timing scope, and any speedup or slowdown. Measure individual stages when identifying a bottleneck.
 
 ## Commits and Pull Requests
 
