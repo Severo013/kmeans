@@ -35,10 +35,11 @@ make -C openmp
 OMP_NUM_THREADS=4 ./openmp/kmeans < input.txt
 ```
 
-`OMP_NUM_THREADS` define o número de threads solicitado para a execução. Nesta
-versão, as threads dividem a atribuição dos pontos aos centros. As etapas de
-soma, contagem e atualização dos centros rodam em sequência. A última linha da
-saída informa o tempo do laço principal em milissegundos.
+`OMP_NUM_THREADS` define o número de threads solicitado para a execução. As
+threads dividem a atribuição dos pontos aos centros, a soma das coordenadas e a
+contagem dos pontos por grupo. Depois de combinar as somas e contagens, o
+programa recalcula os centros em sequência. A última linha da saída informa o
+tempo do laço principal em milissegundos.
 
 Para imprimir também o grupo de cada ponto, recompile com `DEBUG`.
 
