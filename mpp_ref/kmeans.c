@@ -55,6 +55,8 @@ int main(void) {
 				sum[cluster[i]*DIM+j] += x[i*DIM+j];
 		}
 		for (i = 0; i < k; i++) {
+			if (count[i] == 0)
+				continue;
 			for (j = 0; j < DIM; j++) {
 				mean[i*DIM+j] = sum[i*DIM+j]/count[i];
   			}
