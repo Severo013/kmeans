@@ -68,7 +68,7 @@ Resultado:
 
 ### 4. Implemente e compare os laços paralelizazdos separados e fundidos no K-means com OpenMP
 
-Prompt: Acrescente as opções de execução: uma com somente a atribuição paralelizada, onde se encontra o maior gargalo, e uma com um único laço for paralelizado, que junte os dois já existentes em @openmp/kmeans.c e compare os resultados com a versão sequencial e paralelizada inicial. Adicione a opção de qual método rodar ao chamar o executavel também.
+Prompt: Acrescente as opções de execução: uma com somente a atribuição paralelizada, onde se encontra o maior gargalo, e uma com um único laço for paralelizado, que junte os dois já existentes em ```@openmp/kmeans.c``` e compare os resultados com a versão sequencial e paralelizada inicial. Adicione a opção de qual método rodar ao chamar o executavel também.
 
 Resultado:
 ``` 
