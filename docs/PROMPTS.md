@@ -86,3 +86,15 @@ A separação segue a estrutura da versão sequencial e permitiu testar a parale
 - Compilar com otimização e sem DEBUG. Repetir os cenários de 2 milhões de pontos com 50 centros e 4 milhões com 4 centros, usando 2, 4 e 8 threads. Rodar cinco repetições por modo, alternar a ordem e registrar todas as amostras, as medianas e a diferença percentual do modo fundido em relação ao separado. Usar a mesma entrada para todos os modos de cada cenário.
 - Medir o laço principal, excluindo leitura e impressão. O modo fundido elimina uma passagem pelos pontos e uma região paralela por rodada. O benchmark vai mostrar se isso compensa o custo de combinar as três reduções na mesma região. Manter os três modos disponíveis para a tabela do relatório.
 ```
+
+### 5. Handover
+
+Prompt: Vamos finalizar o trabalho por hoje e passar o que a gente fez para a próxima dupla do grupo terminar os testes de benchmark e o relatório.
+Então eu quero que você gere um markdown de handover para a próxima pessoa que for tocar nesse projeto. Eles provavelmente vão usar a IA também, então tenha em mente que o agente deles precisa ler o que está no documento e mastigar para eles em linguagem natural tudo o que a gente fez, como está implementado, o porquê que foi feito dessa forma e quais serão os próximos passos para que eles possam continuar com o projeto. Tenha em mente que eles vão ver o projeto pela primeira vez e levem em conta como se eles fossem completos iniciantes sem nenhum contexto anterior ao projeto.
+
+Resultado:
+```
+Criei o handover em Markdown (HANDOVER.md) para a próxima dupla começar sem contexto prévio. Ele explica como o K-means funciona, o que cada variante paraleliza, por que as variantes foram mantidas e como executar um primeiro exemplo. Também orienta o agente de IA sobre quais arquivos ler e como apresentar o projeto à dupla.
+
+O documento separa o que já foi medido do que falta para o relatório. Inclui a tabela de resultados, a receita para reproduzir as entradas, uma matriz para completar os benchmarks e um roteiro para medir os gargalos por etapa.
+```
