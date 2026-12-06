@@ -1,9 +1,52 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <string.h>
 #include <sys/time.h>
 #define DIM 3
-int main(void) {
+
+enum accumulation_mode {
+	ASSIGN_ONLY,
+	SEPARATE,
+	FUSED
+};
+
+static inline int nearest_center(const double *point, const double *mean,
+                                 int k, int previous_group) {
+	double best_distance = -1.0;
+	int group = previous_group;
+	for (int c = 0; c < k; c++) {
+		double distance = 0.0;
+		for (int j = 0; j < DIM; j++) {
+			double delta = point[j] - mean[c*DIM+j];
+			distance += delta * delta;
+		}
+		if (distance < best_distance || best_distance == -1.0) {
+			group = c;
+			best_distance = distance;
+		}
+	}
+	return group;
+}
+
+static inline void accumulate_point(const double *point, int group,
+                                    int *count, double *sum) {
+	count[group]++;
+	for (int j = 0; j < DIM; j++)
+		sum[group*DIM+j] += point[j];
+}
+
+int main(int argc, char *argv[]) {
+	enum accumulation_mode mode = SEPARATE;
+	if (argc == 2 && strcmp(argv[1], "--mode=assign-only") == 0)
+		mode = ASSIGN_ONLY;
+	else if (argc == 2 && strcmp(argv[1], "--mode=fused") == 0)
+		mode = FUSED;
+	else if (argc != 1 && (argc != 2 || strcmp(argv[1], "--mode=separate") != 0)) {
+		fprintf(stderr, "Uso: %s [--mode=assign-only|--mode=separate|--mode=fused]\n", argv[0]);
+		return EXIT_FAILURE;
+	}
+
 	int i, j, k, n;
 	double *x, *mean, *sum;
 	int *cluster, *count;
@@ -31,33 +74,35 @@ int main(void) {
 			for (i = 0; i < DIM; i++)
 				sum[j*DIM+i] = 0.0;
 		}
-		// Cada iteracao atualiza apenas o seu ponto. A reducao combina as trocas.
-		#pragma omp parallel for schedule(static) reduction(+:flips)
-		for (int i = 0; i < n; i++) {
-			double dmin = -1;
-			int color = cluster[i];
-			for (int c = 0; c < k; c++) {
-				double dx = 0.0;
-				for (int j = 0; j < DIM; j++)
-					dx +=  (x[i*DIM+j] - mean[c*DIM+j])*(x[i*DIM+j] - mean[c*DIM+j]);
-				if (dx < dmin || dmin == -1) {
-					color = c;
-					dmin = dx;
+		if (mode == FUSED) {
+			#pragma omp parallel for schedule(static) reduction(+:flips, count[:k], sum[:DIM*k])
+			for (int i = 0; i < n; i++) {
+				const double *point = x + i*DIM;
+				int group = nearest_center(point, mean, k, cluster[i]);
+				if (cluster[i] != group) {
+					flips++;
+					cluster[i] = group;
+				}
+				// Mesmo pontos que mantem o grupo contribuem para a media.
+				accumulate_point(point, group, count, sum);
+			}
+		} else {
+			#pragma omp parallel for schedule(static) reduction(+:flips)
+			for (int i = 0; i < n; i++) {
+				int group = nearest_center(x + i*DIM, mean, k, cluster[i]);
+				if (cluster[i] != group) {
+					flips++;
+					cluster[i] = group;
 				}
 			}
-			if (cluster[i] != color) {
-				flips++;
-				cluster[i] = color;
+			if (mode == SEPARATE) {
+				#pragma omp parallel for schedule(static) reduction(+:count[:k], sum[:DIM*k])
+				for (int i = 0; i < n; i++)
+					accumulate_point(x + i*DIM, cluster[i], count, sum);
+			} else {
+				for (i = 0; i < n; i++)
+					accumulate_point(x + i*DIM, cluster[i], count, sum);
 			}
-		}
-
-		// Cada thread acumula somas e contagens em vetores privados.
-		#pragma omp parallel for schedule(static) reduction(+:count[:k], sum[:DIM*k])
-		for (int i = 0; i < n; i++) {
-			int group = cluster[i];
-			count[group]++;
-			for (int j = 0; j < DIM; j++)
-				sum[group*DIM+j] += x[i*DIM+j];
 		}
 		// A reducao termina antes do recalculo dos centros.
 		for (i = 0; i < k; i++) {
