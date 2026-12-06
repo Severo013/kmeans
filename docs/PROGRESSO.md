@@ -14,7 +14,7 @@ parallel for com variáveis privadas e reduction em flips -- O objetivo é divid
 
 Próximo objetivo: Testar uma implementação de paralelização
 
-### Checkpoint 2 - 05/12/2026 - 
+### Checkpoint 2 - 05/12/2026 - 21:55
 
 - Paralelizamos primeiro o laço de atribuição de pontos, decidimos fazer as implementações por partes
 - Utilizamos parallel for schedule(static) e um reduction em flips
@@ -22,3 +22,9 @@ Próximo objetivo: Testar uma implementação de paralelização
 
 Resultados até então:
 Com 500 mil pontos e 50 centros, as medianas de três execuções do laço principal foram 108,5 ms na referência sequencial e 101,7 ms, 55,7 ms e 31,1 ms com 1, 2 e 4 threads, respectivamente.
+
+- Depois disso decidimos paralelizar a soma e contagem dos pontos
+- Os resultados não foram muito satisfatórios no geral, mas saíram na frente em casos de uso específicos, o que fez com que os mantêssemos como opção de execução
+- Percebemos que o loop de contagem de soma também pode ser fundido com o loop de atribuição e seria um bom candidato à paralelização. E criamos uma versão do código que faz essa fusão (precisa de benchmark aprofundado)
+- Um possível erro de divisão por 0 foi corrigido em todas as versões -- ele podia aparecer quando em uma execução um grupo não tivesse nenhum ponto atribuído.
+- Handover preparado pra fase final (benchmark e escrita de relatório)
