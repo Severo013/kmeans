@@ -1,5 +1,9 @@
 # Prompts utilizados no projeto
 
+### IA's utilizadas: 
+- Codex - GPT 6.2 Sol
+    - Prompts: 1, 2, 3 e 4
+
 ### 1. Análise e anotação do código
 
 Prompt:
@@ -60,4 +64,25 @@ Resultado:
 - Recompilar com DEBUG e repetir o exemplo do guia e o caso de empate com 1, 2 e 4 threads. Comparar centros e atribuições com mpp_ref, excluindo a linha de tempo. Nos dois casos, os resultados devem coincidir exatamente.
 - Testar também uma entrada com muitos pontos no mesmo grupo e coordenadas fracionárias. Conferir as atribuições e comparar os centros impressos com tolerância de uma unidade na última casa decimal, pois a redução pode mudar a ordem das somas em ponto flutuante. Usar entradas com grupos ocupados para manter o teste focado na redução.
 - Repetir a medição com 500 mil pontos e 50 centros. Usar a mesma entrada para a referência sequencial, a versão que paraleliza só a atribuição e a nova versão. Registrar a mediana de três execuções por configuração, com 1, 2 e 4 threads nas versões OpenMP. O ganho será medido, sem meta mínima de desempenho.
+```
+
+### 4. Implemente e compare os laços paralelizazdos separados e fundidos no K-means com OpenMP
+
+Prompt: Acrescente as opções de execução: uma com somente a atribuição paralelizada, onde se encontra o maior gargalo, e uma com um único laço for paralelizado, que junte os dois já existentes em @openmp/kmeans.c e compare os resultados com a versão sequencial e paralelizada inicial. Adicione a opção de qual método rodar ao chamar o executavel também.
+
+Resultado:
+``` 
+## Como funciona hoje
+O primeiro laço encontra o centróide mais próximo de cada ponto, grava a atribuição em cluster[i] e conta as trocas em flips. O segundo laço percorre os pontos novamente, lê cluster[i] e acumula duas coisas por grupo: quantos pontos recebeu (count) e a soma das três coordenadas (sum). Só depois o programa calcula as médias que serão usadas na próxima rodada. Código atual
+A separação segue a estrutura da versão sequencial e permitiu testar a paralelização de cada etapa isoladamente. O algoritmo permite juntar os dois laços. Assim que uma thread escolhe o grupo de um ponto, ela já pode somar e contar esse ponto nos seus acumuladores privados. A dependência que precisa ser preservada é que todos os pontos da rodada usem os mesmos centróides. Por isso, o recálculo das médias continua depois da redução.
+
+## Implementação
+- Adicionar três modos ao mesmo executável. --mode=assign-only paraleliza só a atribuição. --mode=separate mantém os dois laços paralelos e continua sendo o padrão. --mode=fused usa um único parallel for com schedule(static) e reduções de flips, count e sum. Uma opção inválida imprime o uso em stderr e retorna erro.
+- Compartilhar a busca pelo centróide mais próximo entre os três modos, preservando o desempate pelo menor índice. No modo fundido, todo ponto contribui para sum e count, inclusive quando permanece no mesmo grupo. Só flips depende de uma troca.
+- Manter a referência sequencial, a regra de preservar o centróide de grupos vazios e o formato de entrada e saída. Documentar os modos no README, com exemplos como OMP_NUM_THREADS=4 ./openmp/kmeans --mode=fused < input.txt.
+
+## Verificação e benchmark
+- Com DEBUG, comparar centros e atribuições com a referência sequencial usando 1, 2 e 4 threads. Cobrir o exemplo do guia, empate, grupo vazio que volta a receber pontos e pontos fracionários. Nos casos simples, exigir resultados idênticos. Na entrada fracionária, exigir as mesmas atribuições e aceitar até 0,01 por coordenada impressa.
+- Compilar com otimização e sem DEBUG. Repetir os cenários de 2 milhões de pontos com 50 centros e 4 milhões com 4 centros, usando 2, 4 e 8 threads. Rodar cinco repetições por modo, alternar a ordem e registrar todas as amostras, as medianas e a diferença percentual do modo fundido em relação ao separado. Usar a mesma entrada para todos os modos de cada cenário.
+- Medir o laço principal, excluindo leitura e impressão. O modo fundido elimina uma passagem pelos pontos e uma região paralela por rodada. O benchmark vai mostrar se isso compensa o custo de combinar as três reduções na mesma região. Manter os três modos disponíveis para a tabela do relatório.
 ```
