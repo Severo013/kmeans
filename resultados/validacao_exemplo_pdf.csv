@@ -1,0 +1,8 @@
+﻿teste,variante,threads,resultado
+"exemplo do problema D, PDF pagina 11 (pagina impressa 9)",mackenzie_original,1,PASSOU
+"exemplo do problema D, PDF pagina 11 (pagina impressa 9)",sequencial,1,PASSOU
+"exemplo do problema D, PDF pagina 11 (pagina impressa 9)",fused,1,PASSOU
+"exemplo do problema D, PDF pagina 11 (pagina impressa 9)",fused,2,PASSOU
+"exemplo do problema D, PDF pagina 11 (pagina impressa 9)",fused,4,PASSOU
+"exemplo do problema D, PDF pagina 11 (pagina impressa 9)",fused,8,PASSOU
+"exemplo do problema D, PDF pagina 11 (pagina impressa 9)",fused,12,PASSOU

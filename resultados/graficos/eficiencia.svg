@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="720" height="380" preserveAspectRatio="xMinYMin meet" viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="720" height="380"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-380)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="42" y="349" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(9%,20%,27%); stroke:none;" transform="translate(0,698) scale(1,-1)">Eficiencia por numero de threads</text>
+			<text x="42" y="328" style="font-family: Times-Roman; font-size: 10px;fill: rgb(9%,20%,27%); stroke:none;" transform="translate(0,656) scale(1,-1)">K-means 3D | 1.000.000 pontos | 50 grupos | media de 5 execucoes</text>
+			<g transform="">
+				<g transform="">
+					<g transform="">
+						<path d="M 80,91 L 670,91 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 125.384615,91 L 125.384615,86 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 170.769231,91 L 170.769231,86 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 261.538462,91 L 261.538462,86 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 443.076923,91 L 443.076923,86 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 624.615385,91 L 624.615385,86 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,125.384615,86)">
+							<text x="-2.7800000000000002" y="-10.0" style="font-family: Helvetica; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">1</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,170.769231,86)">
+							<text x="-2.7800000000000002" y="-10.0" style="font-family: Helvetica; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">2</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,261.538462,86)">
+							<text x="-2.7800000000000002" y="-10.0" style="font-family: Helvetica; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">4</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,443.076923,86)">
+							<text x="-2.7800000000000002" y="-10.0" style="font-family: Helvetica; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">8</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,624.615385,86)">
+							<text x="-5.5600000000000005" y="-10.0" style="font-family: Helvetica; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-20) scale(1,-1)">12</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 80,91 L 80,302 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 80,91 L 75,91 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,126.166667 L 75,126.166667 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,161.333333 L 75,161.333333 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,196.5 L 75,196.5 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,231.666667 L 75,231.666667 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,266.833333 L 75,266.833333 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,302 L 75,302 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,75,91)">
+							<text x="-5.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,126.166667)">
+							<text x="-10.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">20</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,161.333333)">
+							<text x="-10.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">40</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,196.5)">
+							<text x="-10.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">60</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,231.666667)">
+							<text x="-10.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">80</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,266.833333)">
+							<text x="-15.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">100</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,302)">
+							<text x="-15.0" y="-4.0" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-8) scale(1,-1)">120</text>
+						</g>
+					</g>
+				</g>
+				<path d="M 80,126.166667 L 670,126.166667 Z" style="stroke: rgb(85%,88%,91%); stroke-linecap: butt; stroke-width: 0.6;"/>
+				<path d="M 80,161.333333 L 670,161.333333 Z" style="stroke: rgb(85%,88%,91%); stroke-linecap: butt; stroke-width: 0.6;"/>
+				<path d="M 80,196.5 L 670,196.5 Z" style="stroke: rgb(85%,88%,91%); stroke-linecap: butt; stroke-width: 0.6;"/>
+				<path d="M 80,231.666667 L 670,231.666667 Z" style="stroke: rgb(85%,88%,91%); stroke-linecap: butt; stroke-width: 0.6;"/>
+				<path d="M 80,266.833333 L 670,266.833333 Z" style="stroke: rgb(85%,88%,91%); stroke-linecap: butt; stroke-width: 0.6;"/>
+				<path d="M 80,302 L 670,302 Z" style="stroke: rgb(85%,88%,91%); stroke-linecap: butt; stroke-width: 0.6;"/>
+				<g transform="">
+					<polyline points="125.3846 262.5352, 170.7692 253.7045, 261.5385 228.6558, 443.0769 189.8493, 624.6154 160.4269" style="stroke: rgb(9%,41%,60%); stroke-linecap: round; stroke-width: 2.5; fill: None; fill-rule: evenodd;"/>
+					<circle cx="125.38461538461539" cy="262.5351899282855" r="3.0" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.1; fill: rgb(9%,41%,60%); fill-rule: evenodd;"/>
+					<circle cx="170.76923076923077" cy="253.70454973752067" r="3.0" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.1; fill: rgb(9%,41%,60%); fill-rule: evenodd;"/>
+					<circle cx="261.53846153846155" cy="228.6558424083538" r="3.0" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.1; fill: rgb(9%,41%,60%); fill-rule: evenodd;"/>
+					<circle cx="443.0769230769231" cy="189.84933955533376" r="3.0" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.1; fill: rgb(9%,41%,60%); fill-rule: evenodd;"/>
+					<circle cx="624.6153846153846" cy="160.42687228389977" r="3.0" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 0.1; fill: rgb(9%,41%,60%); fill-rule: evenodd;"/>
+					<polyline points="80 266.8333, 670 266.8333" style="stroke: rgb(76%,35%,14%); stroke-linecap: round; stroke-width: 1.4; fill: None; fill-rule: evenodd; stroke-dasharray: 5, 4;"/>
+				</g>
+			</g>
+			<text x="72" y="308" style="font-family: Times-Roman; font-size: 10px;fill: rgb(9%,20%,27%); stroke:none;" transform="translate(0,616) scale(1,-1)">Eficiencia (%)</text>
+			<text x="315" y="57" style="font-family: Times-Roman; font-size: 11px;fill: rgb(9%,20%,27%); stroke:none;" transform="translate(0,114) scale(1,-1)">Numero de threads OpenMP</text>
+			<path d="M 80,32 L 106,32 Z" style="stroke: rgb(9%,41%,60%); stroke-linecap: butt; stroke-width: 2.5;"/>
+			<text x="114" y="28" style="font-family: Times-Roman; font-size: 10px;fill: rgb(9%,20%,27%); stroke:none;" transform="translate(0,56) scale(1,-1)">Fused (media)</text>
+			<path d="M 260,32 L 286,32 Z" style="stroke: rgb(76%,35%,14%); stroke-linecap: butt; stroke-width: 1.4; stroke-dasharray: 5, 4;"/>
+			<text x="294" y="28" style="font-family: Times-Roman; font-size: 10px;fill: rgb(9%,20%,27%); stroke:none;" transform="translate(0,56) scale(1,-1)">Ideal: 100%</text>
+		</g>
+	</g>
+</svg>

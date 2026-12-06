@@ -1,0 +1,36 @@
+{
+  "antes": {
+    "AGENTS.md": "71a42f43b0d6a4d09603a6de1851de1facc6082587016d5695ca4a73749d48b7",
+    "README.md": "6fedc2d0fd1c5abac440c1f30e7e90ab2e8e7d88b71b8a9d4ca0413a86e56cc6",
+    "docs/GUIA_KMEANS.md": "4f7822a6bd381f446e29fb5ce38991d7cc04e99f0fc63bd7fbc688e6ab302824",
+    "docs/HANDOVER.md": "192b6374490239431f98f6416aeaec5f6e9cf4f772a792a0ad028fde6d31f7cf",
+    "docs/PROGRESSO.md": "fe0c59dc31f28dcd789eceb4984eea6d6ed6b4d1a9e190ab3fb5cad0b5951072",
+    "docs/PROMPTS.md": "bbd480202a9054555b49e0631ac7139b2dc32d0bca0a275e221dc6842d8297d3",
+    "docs/kmeans_comentado.c": "ba95fbd378acd083b37b2242cabf6d998a18a4c24338d5a589854ce5cb7e4e3c",
+    "mpp_ref/D": "d61912d7725786047716ff3b8d773a4405fee7b1b81da11cbd1459aca43d766e",
+    "mpp_ref/Makefile": "43774b0bec5d74b8d38c62c433920fb1e0143476d8e69b2240ba4ee66e704cb6",
+    "mpp_ref/geninput.py": "77095371585ee8f7b0d18f9e32e5b66b3e64cdda338a2a0b2e49710290611bbf",
+    "mpp_ref/kmeans.c": "f0b07d9899c7360594ec9fda03549565c112bc0a471714bae087ab39ceaea894",
+    "mpp_ref/problemset.pdf": "cddc07834748fe362507c35ceff23627caf1e3da795e21ea90f1968ae90b37e9",
+    "openmp/Makefile": "ce7539018c1971371f3033d7b5b5e0e28b257db8e7f77ff6ed509e3b01dbc054",
+    "openmp/kmeans.c": "ab52d9afa18ed3a7082b26e8968f59c3f9660f99b8abeeeb0f88edb99283b05f"
+  },
+  "depois": {
+    "AGENTS.md": "71a42f43b0d6a4d09603a6de1851de1facc6082587016d5695ca4a73749d48b7",
+    "README.md": "6fedc2d0fd1c5abac440c1f30e7e90ab2e8e7d88b71b8a9d4ca0413a86e56cc6",
+    "docs/GUIA_KMEANS.md": "4f7822a6bd381f446e29fb5ce38991d7cc04e99f0fc63bd7fbc688e6ab302824",
+    "docs/HANDOVER.md": "192b6374490239431f98f6416aeaec5f6e9cf4f772a792a0ad028fde6d31f7cf",
+    "docs/PROGRESSO.md": "fe0c59dc31f28dcd789eceb4984eea6d6ed6b4d1a9e190ab3fb5cad0b5951072",
+    "docs/PROMPTS.md": "bbd480202a9054555b49e0631ac7139b2dc32d0bca0a275e221dc6842d8297d3",
+    "docs/kmeans_comentado.c": "ba95fbd378acd083b37b2242cabf6d998a18a4c24338d5a589854ce5cb7e4e3c",
+    "mpp_ref/D": "d61912d7725786047716ff3b8d773a4405fee7b1b81da11cbd1459aca43d766e",
+    "mpp_ref/Makefile": "43774b0bec5d74b8d38c62c433920fb1e0143476d8e69b2240ba4ee66e704cb6",
+    "mpp_ref/geninput.py": "77095371585ee8f7b0d18f9e32e5b66b3e64cdda338a2a0b2e49710290611bbf",
+    "mpp_ref/kmeans.c": "f0b07d9899c7360594ec9fda03549565c112bc0a471714bae087ab39ceaea894",
+    "mpp_ref/problemset.pdf": "cddc07834748fe362507c35ceff23627caf1e3da795e21ea90f1968ae90b37e9",
+    "openmp/Makefile": "ce7539018c1971371f3033d7b5b5e0e28b257db8e7f77ff6ed509e3b01dbc054",
+    "openmp/kmeans.c": "ab52d9afa18ed3a7082b26e8968f59c3f9660f99b8abeeeb0f88edb99283b05f"
+  },
+  "arquivos_inalterados": true,
+  "git_status_porcelain": ""
+}

@@ -1,0 +1,2 @@
+# Preserva os bytes da entrada usados na verificacao SHA-256.
+entradas/entrada_k50_n1000000.txt -text

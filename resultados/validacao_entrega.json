@@ -1,0 +1,20 @@
+{
+  "medicoes_principais": 30,
+  "medicoes_manuais_preservadas": 11,
+  "medicoes_automaticas_complementares": 19,
+  "configuracoes": 6,
+  "repeticoes_por_configuracao": 5,
+  "centroides_conferidos": true,
+  "estatisticas_recalculadas": true,
+  "medicoes_complementares": 240,
+  "verificacoes_debug_complementares": 160,
+  "links_locais_validos": 24,
+  "fontes_originais_inalterados": true,
+  "entrada_sha256": "0f6a8dca49471223fe1d123045f6b2d4e02c13cc7d2eb311bc550577f355cabd",
+  "alteracoes_documentais_autorizadas": [
+    "docs/PROMPTS.md"
+  ],
+  "scripts": "sintaxe verificada; benchmark validado no exemplo do PDF e em entrada pequena; gerador reproduziu o hash da entrada principal",
+  "graficos": "tres PNG inspecionados visualmente; SVG disponiveis",
+  "contribuicoes": "Victor ainda tem revisao atribuida a executar; nao foi declarado trabalho concluido"
+}

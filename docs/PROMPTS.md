@@ -2,7 +2,9 @@
 
 ### IA's utilizadas: 
 - Codex - GPT 6.2 Sol
-    - Prompts: 1, 2, 3 e 4
+    - Prompts: 1, 2, 3, 4 e 5
+- Codex - sessão de apoio aos testes e ao relatório
+    - Registros: 6, 7 e 8. A versão exata do modelo desta sessão não foi registrada.
 
 ### 1. Análise e anotação do código
 
@@ -98,3 +100,78 @@ Criei o handover em Markdown (HANDOVER.md) para a próxima dupla começar sem co
 
 O documento separa o que já foi medido do que falta para o relatório. Inclui a tabela de resultados, a receita para reproduzir as entradas, uma matriz para completar os benchmarks e um roteiro para medir os gargalos por etapa.
 ```
+
+### 6. Preparação, acompanhamento e conferência dos testes
+
+Data: 06/12/2026.
+
+Prompts — trechos da conversa:
+
+> Faça isso então, procure mais a fundo no repo pra ver se encontra algo que fale sobre esse teste em si ou outras coisas relacionadas
+
+> Chat, na real eu queria testar daqui e pegar os resultados juntos
+
+> vê se o caminho, resultado, se tudo ta certo
+
+Contexto:
+
+As versões sequencial e paralela já estavam implementadas. A etapa era entender como testar o programa, executar as versões no computador de Marcus e guardar os resultados. Foi solicitado manter os códigos sem alterações.
+
+Resultado:
+
+- Consulta ao enunciado, ao gerador, aos Makefiles, aos códigos e à documentação do projeto, incluindo o handover na investigação mais aprofundada. O pacote original do Mackenzie também foi conferido.
+- Identificação do exemplo do PDF, com três centros e nove pontos, e da indicação de 50 centros e um milhão de pontos no gerador. Foi confirmado que o gerador do grupo era idêntico ao do pacote original.
+- Preparação de uma cópia do gerador para Python 3, alterando somente a sintaxe de `print`. Foi fixada a semente `20261206` pelo executor, e a mesma entrada foi reutilizada em todas as comparações.
+- Orientação dos comandos de compilação e execução no PowerShell, com os executáveis fora da pasta dos fontes. Não foram alterados os códigos C nem os Makefiles.
+- Acompanhamento das saídas enviadas por Marcus no chat: conferência do arquivo de entrada, dos 50 centros impressos e dos tempos. Foram registradas cinco execuções sequenciais, cinco do `fused` com quatro threads e a primeira do `fused` com uma thread, totalizando 11 medições manuais.
+- Explicação da diferença entre repetir uma configuração e comparar o sequencial com o paralelo, além da interpretação dos centros, dos tempos, do speedup e da eficiência.
+
+Os ensaios iniciais com outras entradas ficaram separados como testes complementares. O resultado principal passou a usar o cenário indicado pelo gerador fornecido.
+
+### 7. Conclusão do benchmark e elaboração do relatório
+
+Data: 06/12/2026.
+
+Prompt — trecho da conversa:
+
+> consegue fazer o restante dos teste vc e anotar no relatorio e já me entregar tudo pronto?
+
+Contexto:
+
+Marcus havia enviado as 11 medições manuais. Faltavam quatro repetições com uma thread e cinco repetições com cada uma das configurações de duas, oito e doze threads.
+
+Resultado:
+
+- Execução automática das 19 medições restantes no mesmo computador, com a mesma entrada, os mesmos executáveis e as configurações OpenMP usadas na coleta manual. As 11 medições já enviadas foram preservadas.
+- Consolidação de 30 medições: cinco do sequencial e cinco do `fused` com 1, 2, 4, 8 e 12 threads. Os dados identificam a ordem da coleta e a origem manual ou automática de cada amostra.
+- Conferência dos 50 centros contra a saída do código original do Mackenzie, nas duas casas decimais impressas. A linha de tempo foi excluída da comparação.
+- Cálculo da média aritmética, do desvio padrão amostral, do speedup e da eficiência. Foi usado o tempo interno do cálculo, excluindo leitura e impressão.
+- Geração dos gráficos de tempo, speedup e eficiência, com os tempos individuais e os resultados resumidos salvos em CSV.
+- Elaboração do relatório em Markdown, cobrindo o problema, o custo do sequencial, a estratégia OpenMP, o ambiente, a metodologia, os resultados e as limitações do experimento.
+- Preparação de scripts de reprodução e de um pacote de entrega. Os arquivos C e os Makefiles foram comparados com os do repositório para verificar que continuavam iguais.
+
+A média sequencial foi de 42,852 s. Com quatro threads, a média foi de 13,684 s, correspondendo a speedup de 3,13×. Com doze threads, a média foi de 9,044 s e o speedup foi de 4,74×.
+
+O relatório registra que a coleta ocorreu em duas etapas, com medições manuais e automáticas. Também aponta as limitações: cinco amostras por configuração, uma entrada principal, saída arredondada e ausência de controle de carga, frequência e temperatura do computador.
+
+### 8. Revisão do texto e preparação para a entrega e a arguição
+
+Data: 06/12/2026.
+
+Prompts — trechos da conversa:
+
+> Acho que só o relatorio ficou com mt cara de IA, de uma melhorada nele.
+
+> Outro ponto, oq eu tenho que colocar no github?
+
+> Resume o projeto p mim pvr
+
+Resultado:
+
+- Revisão do relatório para deixar a escrita mais direta, mantendo os números e a descrição da coleta. O texto principal ficou cerca de 32% menor.
+- Organização dos testes complementares e dos tempos individuais em arquivos de apoio, ligados ao relatório, para concentrar a apresentação no cenário de um milhão de pontos e 50 centros.
+- Preparação de um guia para a arguição, com explicações sobre o algoritmo, as reduções, as repetições, as métricas e as limitações. O foco de estudo de Marcus ficou na metodologia, na execução e na interpretação dos testes.
+- Orientação sobre quais arquivos enviar ao GitHub e como organizar o PR, preservando os códigos já existentes. Nenhum PR foi aberto automaticamente.
+- Registro das contribuições conhecidas e das responsabilidades atribuídas para a finalização, distinguindo tarefas ainda pendentes de atividades já realizadas.
+
+Os registros 6 a 8 documentam a etapa de testes e relatório. Os prompts anteriores tratam da análise e da implementação das versões do programa.

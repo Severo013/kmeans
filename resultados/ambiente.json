@@ -1,0 +1,55 @@
+{
+  "data_local": "2026-12-06T14:36:52.741555-03:00",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "nucleos_fisicos": 6,
+  "processadores_logicos": 12,
+  "ram_bytes": 16931676160,
+  "windows": {
+    "ProductName": "Windows 10 Home",
+    "DisplayVersion": "26H2",
+    "CurrentBuildNumber": "26300"
+  },
+  "sistema_operacional_api": "Windows-11-10.0.26300-SP0",
+  "gcc": "gcc (GCC) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "gcc_target": "x86_64-w64-mingw32",
+  "commit": "570d9068b4c63164c54220fcbda1fa23539e9cbd",
+  "flags_seq": "-O3 -lm",
+  "flags_openmp": "-O3 -fopenmp",
+  "medicao": "Tempo impresso pelo programa: somente laco principal; exclui leitura, criacao do processo e impressao.",
+  "omp": {
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_PROC_BIND": "FALSE",
+    "OMP_PLACES": "nao definido"
+  },
+  "repeticoes": 5,
+  "aquecimentos_por_configuracao": 0,
+  "desvio_padrao": "amostral, n-1",
+  "speedup": "media sequencial / media paralela",
+  "eficiencia": "speedup / threads; coluna percentual multiplica por 100",
+  "limitacao": "Uma entrada aleatoria gerada localmente. Centros comparados na precisao de duas casas impressas pelos programas. Outros aplicativos abertos. Energia, frequencia e temperatura sem controle. Nenhuma instrumentacao por etapa.",
+  "configuracoes": [
+    "sequencial",
+    "fused 1 threads",
+    "fused 2 threads",
+    "fused 4 threads",
+    "fused 8 threads",
+    "fused 12 threads"
+  ],
+  "afinidade": "nao solicitada: libgomp deste Windows informou que nao suporta afinidade",
+  "ordem": "Primeiro, cinco pares alternados sequencial/fused-4. Depois, fused-1 repeticao 1 manual. As 19 restantes foram embaralhadas com seed 20261206, sem repetir o sequencial.",
+  "origem_dos_tempos": "11 medicoes manuais enviadas no chat e 19 execucoes automaticas complementares no mesmo PC, executaveis e entrada.",
+  "data_coleta": "2026-12-06",
+  "configuracoes_coletadas": [
+    "sequencial (5 execucoes)",
+    "fused 1 thread(s) (5 execucoes)",
+    "fused 2 thread(s) (5 execucoes)",
+    "fused 4 thread(s) (5 execucoes)",
+    "fused 8 thread(s) (5 execucoes)",
+    "fused 12 thread(s) (5 execucoes)"
+  ],
+  "observacao_aquecimento": "Houve validacoes e medicoes automaticas anteriores no mesmo PC, mas nao integram estas amostras manuais; nao houve aquecimento separado por configuracao nesta coleta.",
+  "configuracoes_planejadas_restantes": [],
+  "entrada_sha256": "0f6a8dca49471223fe1d123045f6b2d4e02c13cc7d2eb311bc550577f355cabd",
+  "arquivo_resultados": "tempos_brutos.csv",
+  "arquivo_resumo": "resumo.csv"
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "entrada": "n10000_k4",
+    "n": 10000,
+    "k": 4,
+    "seed": 20261206,
+    "distribuicao": "inteiros uniformes [-10000,10000] em 3D; primeiros k pontos como centros",
+    "sha256": "f161e07dea6528ebd59c8731926b1f8d38e6c8be6e12019abe70e018009d12d1",
+    "arquivo": "C:\\Users\\marcu\\Documents\\Codex\\2026-12-06\\https-github-com-severo013-kmeans-https\\work\\testes-kmeans\\inputs\\n10000_k4.txt"
+  },
+  {
+    "entrada": "n100000_k8",
+    "n": 100000,
+    "k": 8,
+    "seed": 20261207,
+    "distribuicao": "inteiros uniformes [-10000,10000] em 3D; primeiros k pontos como centros",
+    "sha256": "3be53c8af383ea740727ccac38a3a7fbca93a99cf04a9d4fc7e71ff9b1ee8487",
+    "arquivo": "C:\\Users\\marcu\\Documents\\Codex\\2026-12-06\\https-github-com-severo013-kmeans-https\\work\\testes-kmeans\\inputs\\n100000_k8.txt"
+  },
+  {
+    "entrada": "n100000_k32",
+    "n": 100000,
+    "k": 32,
+    "seed": 20261208,
+    "distribuicao": "inteiros uniformes [-10000,10000] em 3D; primeiros k pontos como centros",
+    "sha256": "87f2764a141f02fea350065751bec7991ac3e59db20fc301d04d83a775d7cd8c",
+    "arquivo": "C:\\Users\\marcu\\Documents\\Codex\\2026-12-06\\https-github-com-severo013-kmeans-https\\work\\testes-kmeans\\inputs\\n100000_k32.txt"
+  }
+]

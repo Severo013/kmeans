@@ -1,0 +1,13 @@
+{
+  "k": 50,
+  "n": 1000000,
+  "seed": 20261206,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "arquivo": "entradas/entrada_k50_n1000000.txt",
+  "sha256": "0f6a8dca49471223fe1d123045f6b2d4e02c13cc7d2eb311bc550577f355cabd",
+  "bytes": 32201741,
+  "origem": "mpp_ref/geninput.py, identico ao geninput.py do 17/kmeans.zip do Mackenzie",
+  "adaptacao": "somente sintaxe print de Python 2 para Python 3; seed aplicada pelo executor, fora do gerador",
+  "distribuicao": "uniform(-100,100), tres coordenadas, seis casas decimais; k centros iniciais independentes dos n pontos",
+  "observacao": "Entrada gerada localmente conforme gerador fornecido; nao e um arquivo secreto da competicao."
+}
