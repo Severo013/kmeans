@@ -88,7 +88,8 @@ ele começa em `n` para garantir a primeira iteração quando `n > 0`.
    permanece no vetor.
 4. **Somar pontos por grupo:** percorrer novamente os pontos; incrementar
    `count[cluster[i]]` e adicionar suas três coordenadas a `sum` do grupo.
-5. **Recalcular centros:** fazer `mean[c,j] = sum[c,j] / count[c]`.
+5. **Recalcular centros:** fazer `mean[c,j] = sum[c,j] / count[c]` quando
+   `count[c] > 0`. Se o grupo estiver vazio, manter seu centro anterior.
 6. **Decidir se continua:** o `while` repete se `flips > 0`. Mesmo quando
    `flips` chega a zero, os passos de soma e média daquela iteração ainda são
    executados antes do teste do laço.
@@ -126,8 +127,6 @@ termina.
 
 ## Limites e problemas da implementação atual
 
-- Se algum grupo ficar vazio, `count[c]` será zero e o cálculo de sua média
-  dividirá por zero. O código não define uma política para grupo vazio.
 - O programa não valida `k`, `n`, o sucesso de `scanf` ou de `malloc`. Entradas
   inválidas e falhas de alocação podem causar comportamento indefinido.
 - `cluster` começa em zero; por isso `flips` na primeira passagem não é o
@@ -138,6 +137,5 @@ termina.
 - O alvo `run` do `Makefile` espera `input.txt` e grava `output.txt`; esses
   arquivos não vêm no repositório.
 
-Esses pontos descrevem a base sequencial. Uma política para grupos vazios e
-critérios de comparação de resultados devem ser decididos antes de medir a
-correção e o desempenho de uma versão paralela.
+Esses pontos descrevem a base sequencial. Use a mesma regra para grupos vazios
+e os mesmos critérios de comparação ao medir as variantes do programa.

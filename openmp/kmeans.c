@@ -61,6 +61,9 @@ int main(void) {
 		}
 		// A reducao termina antes do recalculo dos centros.
 		for (i = 0; i < k; i++) {
+			// Preserva o centro anterior quando o grupo fica vazio.
+			if (count[i] == 0)
+				continue;
 			for (j = 0; j < DIM; j++) {
 				mean[i*DIM+j] = sum[i*DIM+j]/count[i];
   			}

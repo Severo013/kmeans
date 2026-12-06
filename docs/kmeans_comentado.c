@@ -64,8 +64,11 @@ int main(void) {
 			for (j = 0; j < DIM; j++) 
 				sum[cluster[i]*DIM+j] += x[i*DIM+j];
 		}
-		// Calcula a media; grupo vazio causa divisao por zero.
+		// Calcula a media dos grupos com pontos.
 		for (i = 0; i < k; i++) {
+			// Preserva o centro anterior quando o grupo fica vazio.
+			if (count[i] == 0)
+				continue;
 			for (j = 0; j < DIM; j++) {
 				mean[i*DIM+j] = sum[i*DIM+j]/count[i];
   			}
