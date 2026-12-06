@@ -34,4 +34,30 @@ Criar a versão em openmp/ e manter mpp_ref/ como referência sequencial para os
 - Aplicar #pragma omp parallel for schedule(static) reduction(+:flips) apenas ao laço externo da atribuição. O escalonamento estático divide os pontos em blocos, pois cada ponto compara com os mesmos k centros.
 - Declarar i no cabeçalho do laço e dmin, dx, color, c e o índice das coordenadas dentro da iteração. Cada ponto tem suas próprias variáveis temporárias. As threads leem x e mean e escrevem apenas na posição cluster[i] do ponto em processamento.
 - Zerar flips antes do laço. A redução soma as trocas detectadas por cada thread. A sincronização ao fim do parallel for garante que as atribuições estejam prontas antes de somar os pontos e atualizar os centros.
+
+## Verificação
+- Compilar as duas versões com DEBUG e executar a mesma entrada com 1, 2 e 4 threads na versão OpenMP. Comparar os centros e as atribuições com a referência sequencial, excluindo a linha de tempo. Como a ordem das somas permanece igual, a saída dos resultados deve coincidir exatamente nesses testes.
+- Usar o exemplo de dois grupos do guia e um caso de empate com centros iniciais em 0 e 10 e pontos em 0, 5 e 10, todos no eixo X. O ponto 5 deve ficar no grupo de menor índice, e os centros finais devem ser 2,5 e 10.
+- Usar o tempo que o programa já mede em torno do laço principal para comparar a referência e a versão OpenMP com uma entrada maior. Registrar os tempos sem exigir ganho mínimo. Usar entradas com grupos ocupados, pois a divisão por zero em grupos vazios é um problema separado da paralelização da atribuição.
+```
+
+### 3. Paralelizar a soma e a contagem por grupo
+
+Prompt:
+Implemente a paralelização no laço for da linha 55, que faz a soma e a contagem dos pontos por grupo, com schedule estático para divisão das tarefas e reduction de soma nos vetores count (k posições) e sum (DIM*k posições). As variáveis i, group e j precisam ser privadas no laço, com group guardando o grupo do ponto atual. O zeramento de count e sum e o recalculo dos centros devem continuar sequenciais.
+
+Contexto:
+./openmp/kmeans.c
+
+Resultado:
+```
+## Implementação
+- No laço de acumulação, aplicar #pragma omp parallel for schedule(static) reduction(+:count[:k], sum[:DIM*k]). Cada ponto dá uma contribuição à contagem do seu grupo e três à soma das coordenadas. Declarar os índices e o grupo dentro do laço, e manter cluster e x como dados compartilhados só para leitura nessa etapa.
+- Continuar zerando os acumuladores originais no início de cada rodada. Aguardar o fim da atribuição antes de ler cluster e o fim da redução antes de recalcular os centros. As duas esperas já são garantidas pelo fim de cada parallel for.
+- Manter o recálculo dos centros sequencial e o formato de saída atual. Atualizar o README para indicar que a acumulação também roda em paralelo.
+
+## Verificação
+- Recompilar com DEBUG e repetir o exemplo do guia e o caso de empate com 1, 2 e 4 threads. Comparar centros e atribuições com mpp_ref, excluindo a linha de tempo. Nos dois casos, os resultados devem coincidir exatamente.
+- Testar também uma entrada com muitos pontos no mesmo grupo e coordenadas fracionárias. Conferir as atribuições e comparar os centros impressos com tolerância de uma unidade na última casa decimal, pois a redução pode mudar a ordem das somas em ponto flutuante. Usar entradas com grupos ocupados para manter o teste focado na redução.
+- Repetir a medição com 500 mil pontos e 50 centros. Usar a mesma entrada para a referência sequencial, a versão que paraleliza só a atribuição e a nova versão. Registrar a mediana de três execuções por configuração, com 1, 2 e 4 threads nas versões OpenMP. O ganho será medido, sem meta mínima de desempenho.
 ```
