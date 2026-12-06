@@ -32,14 +32,21 @@ arquivo no mesmo formato de entrada da versão sequencial.
 
 ```bash
 make -C openmp
-OMP_NUM_THREADS=4 ./openmp/kmeans < input.txt
+OMP_NUM_THREADS=4 ./openmp/kmeans --mode=fused < input.txt
 ```
 
-`OMP_NUM_THREADS` define o número de threads solicitado para a execução. As
-threads dividem a atribuição dos pontos aos centros, a soma das coordenadas e a
-contagem dos pontos por grupo. Depois de combinar as somas e contagens, o
-programa recalcula os centros em sequência. A última linha da saída informa o
-tempo do laço principal em milissegundos.
+`OMP_NUM_THREADS` define o número de threads solicitado para a execução.
+Use `--mode` para escolher a variante.
+
+| Modo | Atribuição, soma e contagem |
+| --- | --- |
+| `--mode=assign-only` | Atribuição em paralelo, seguida de soma e contagem sequenciais. |
+| `--mode=separate` | Um laço paralelo para a atribuição e outro para a soma e a contagem. É o padrão. |
+| `--mode=fused` | Um único laço paralelo atribui, soma e conta os pontos. |
+
+Em todos os modos, o programa recalcula os centros em sequência depois de
+combinar as somas e contagens. A última linha informa o tempo do laço principal
+em milissegundos.
 
 Para imprimir também o grupo de cada ponto, recompile com `DEBUG`.
 

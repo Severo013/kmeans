@@ -3,7 +3,7 @@
 ## Project Structure
 
 - `mpp_ref/` contains the sequential C implementation, the original problem statement, and the Python 2 input generator. Use this implementation as the baseline for correctness and timing.
-- `openmp/` contains the parallel implementation and its Makefile. The current variant parallelizes point assignment and accumulation. Centroid updates run sequentially.
+- `openmp/` contains the parallel implementation and its Makefile. Select assignment only, separate loops, or a fused loop with `--mode`. Centroid updates run sequentially.
 - `docs/` contains the algorithm walkthrough, annotated reference code, project progress, and prompts. The walkthrough includes a small input with expected centroids.
 
 ## Build and Run
