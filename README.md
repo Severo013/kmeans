@@ -149,7 +149,7 @@ Os gráficos já estão incluídos. Para gerá-los novamente, instale as depend�
 ## Divisão do trabalho
 
 - **Gabriel dos Santos Severo:** implementação dos modos OpenMP, fusão dos laços, medição de tempo e tratamento de grupos vazios.
-- **Otto Jacometo:** organização do repositório e documentação. Na apresentação, fica responsável pelo algoritmo sequencial e pela explicação da decomposição do trabalho.
+- **Otto Jacometo:** implementação dos modos OpenMP, organização do repositório e documentação.
 - **Marcus Vinicius de Oliveira Silva:** execução manual e conferência dos testes, acompanhamento da coleta e estudo da metodologia e das métricas de desempenho.
 - **Victor Mariano Rocha:** ficou responsável pela revisão dos gráficos, da discussão dos resultados e das limitações para a arguição.
 
