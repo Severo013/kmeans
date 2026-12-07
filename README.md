@@ -106,6 +106,10 @@ O teste principal usa uma única entrada e uma semente. Também comparamos a sa�
 
 Fizemos ainda [testes complementares](resultados/TESTES_COMPLEMENTARES.md) com outros tamanhos e com os três modos. Eles estão separados do resultado principal. Nesses testes, o modo mais rápido variou conforme a entrada, portanto não concluímos que `fused` sempre será a melhor opção.
 
+Com isso, vimos que, entre as configurações testadas, o modo fused com **12 threads** apresentou o menor tempo médio: **9,04 segundos**, contra 42,85 segundos do sequencial. Isso representa uma aceleração de aproximadamente **4,74 vezes**.
+
+Portanto, a paralelização trouxe ganho de desempenho para essa entrada de um milhão de pontos e 50 grupos, mantendo os mesmos centros impressos. Porém, o ganho não cresceu proporcionalmente ao número de threads, devido à parte sequencial e aos custos de sincronização e redução. Então podemos dizer que a configuração com **8 threads** se torna mais indicada para devido ao custo beneficio.
+
 ## Como compilar e executar
 
 Os comandos abaixo devem ser executados na raiz do projeto. São necessários GCC com suporte a OpenMP e Python 3 para os scripts.
@@ -147,7 +151,7 @@ Os gráficos já estão incluídos. Para gerá-los novamente, instale as depend�
 - **Gabriel dos Santos Severo:** implementação dos modos OpenMP, fusão dos laços, medição de tempo e tratamento de grupos vazios.
 - **Otto Jacometo:** organização do repositório e documentação. Na apresentação, fica responsável pelo algoritmo sequencial e pela explicação da decomposição do trabalho.
 - **Marcus Vinicius de Oliveira Silva:** execução manual e conferência dos testes, acompanhamento da coleta e estudo da metodologia e das métricas de desempenho.
-- **Victor Mariano Rocha:** ficou responsável pela revisão dos gráficos, da discussão dos resultados e das limitações para a arguição. Essa revisão ainda está pendente e precisa ser concluída antes da entrega.
+- **Victor Mariano Rocha:** ficou responsável pela revisão dos gráficos, da discussão dos resultados e das limitações para a arguição.
 
 ## Referências e arquivos dos testes
 
